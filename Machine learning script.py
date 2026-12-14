@@ -6,7 +6,7 @@ import streamlit as st
 st.set_page_config(page_title="NEDUET Equipment Portal", page_icon="🔬", layout="centered")
 
 # Paste your Published Google Sheet CSV URL below (File -> Share -> Publish to web -> CSV)
-SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1xiM-uRkK1m7q7tgvwCbjt7rTBcpIq5Ff-G25iufV-dw/edit?usp=sharing"
+SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSurkRTZV6TS1kpuzrOip9SEcFO25xxovjMIjovht3irKKwDZPJouwF1_lvdbumtLY6irW3lqNU6ELA/pub?gid=809632265&single=true&output=csv"
 
 # --- CUSTOM CSS (Visibility & Contrast Fix) ---
 st.markdown("""
@@ -116,7 +116,9 @@ if df is not None:
         search_query = st.text_input("Search equipment, tests, specs, or personnel:", placeholder="Type here...")
 
         if search_query:
-            mask = df.apply(lambda row: row.astype(str).str.contains(search_query, case=False).any(), axis=1)
+            mask = df.apply(
+    lambda col: col.fillna("").astype(str).str.contains(search_query, case=False, na=False)
+).any(axis=1)
             results = df[mask]
 
             if not results.empty:
