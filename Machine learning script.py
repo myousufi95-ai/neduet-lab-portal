@@ -6,7 +6,7 @@ import streamlit as st
 st.set_page_config(page_title="NEDUET Equipment Portal", page_icon="🔬", layout="centered")
 
 # Paste your Published Google Sheet CSV URL below (File -> Share -> Publish to web -> CSV)
-SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1xiM-uRkK1m7q7tgvwCbjt7rTBcpIq5Ff-G25iufV-dw/edit?usp=sharing"
+SHEET_CSV_URL = "PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_LINK_HERE"
 
 # --- CUSTOM CSS (Visibility & Contrast Fix) ---
 st.markdown("""
@@ -75,7 +75,7 @@ def load_local_fallback():
     if selected_file.lower().endswith(".csv"):
         for enc in ["cp1252", "latin1", "utf-8"]:
             try:
-                return pd.read_csv(full_path, encoding=enc)
+                return pd.read_csv(full_path, encoding=enc, engine="python", on_bad_lines="warn")
             except UnicodeDecodeError:
                 continue
     return pd.read_excel(full_path)
@@ -86,7 +86,11 @@ def load_local_fallback():
 def load_data(sheet_url: str):
     if sheet_url and sheet_url.strip().startswith("http"):
         try:
-            df = pd.read_csv(sheet_url.strip())
+            df = pd.read_csv(
+                sheet_url.strip(),
+                engine="python",
+                on_bad_lines="warn",
+            )
             return clean_dataframe(df), "Live Google Sheet"
         except Exception as e:
             st.warning(f"⚠️ Could not reach Google Sheet ({e}). Falling back to local/repo file if available.")
