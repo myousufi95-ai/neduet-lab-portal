@@ -6,7 +6,7 @@ import streamlit as st
 st.set_page_config(page_title="NEDUET Equipment Portal", page_icon="🔬", layout="centered")
 
 # Paste your Published Google Sheet CSV URL below (File -> Share -> Publish to web -> CSV)
-SHEET_CSV_URL = "PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_LINK_HERE"
+SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1xiM-uRkK1m7q7tgvwCbjt7rTBcpIq5Ff-G25iufV-dw/edit?usp=sharing"
 
 # --- CUSTOM CSS (Visibility & Contrast Fix) ---
 st.markdown("""
